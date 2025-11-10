@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CODE RED: SURVIVAL - Official Documentation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a0000 0%, #4a0000 100%);
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    /* Header/Navigation */
+    header {
+      background: linear-gradient(90deg, rgba(139, 0, 0, 0.9) 0%, rgba(70, 0, 0, 0.9) 100%);
+      padding: 0 40px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 15px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #ff4444;
+      text-decoration: none;
+    }
+
+    .logo img {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(255, 68, 68, 0.5);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: all 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 68, 68, 0.2);
+      color: #ff4444;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 40px;
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 0.5s;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      color: #ff4444;
+      text-shadow: 0 0 20px rgba(255, 68, 68, 0.5);
+    }
+
+    h2 {
+      font-size: 36px;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      color: #ff6666;
+      border-bottom: 2px solid #ff4444;
+      padding-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 24px;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      color: #ff8888;
+    }
+
+    p {
+      margin-bottom: 20px;
+      font-size: 18px;
+      color: #ddd;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(139, 0, 0, 0.3) 0%, rgba(70, 0, 0, 0.3) 100%);
+      padding: 60px 40px;
+      border-radius: 15px;
+      text-align: center;
+      margin-bottom: 40px;
+      border: 2px solid rgba(255, 68, 68, 0.3);
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+      color: #fff;
+      padding: 15px 40px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 10px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(255, 68, 68, 0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(255, 68, 68, 0.6);
+    }
+
+    .content-box {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(255, 68, 68, 0.2);
+    }
+
+    .version {
+      background: rgba(139, 0, 0, 0.2);
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border-left: 4px solid #ff4444;
+    }
+
+    .version h3 {
+      margin-top: 0;
+      color: #ff4444;
+    }
+
+    ul {
+      margin-left: 30px;
+      margin-bottom: 20px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      color: #ddd;
+    }
+
+    code {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #ff8888;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .tech-card {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 25px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 68, 68, 0.2);
+      transition: all 0.3s;
+    }
+
+    .tech-card:hover {
+      transform: translateY(-5px);
+      border-color: #ff4444;
+      box-shadow: 0 8px 25px rgba(255, 68, 68, 0.3);
+    }
+
+    .tech-card h3 {
+      margin-top: 0;
+      color: #ff4444;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      margin-top: 60px;
+      background: rgba(0, 0, 0, 0.3);
+      border-top: 2px solid rgba(255, 68, 68, 0.3);
+    }
+
+    .emoji {
+      font-size: 24px;
+      margin-right: 10px;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+
+      main {
+        padding: 0 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#" class="logo">
+        <img src="CODE_RED-SURVIVAL_logo.PNG" alt="CODE RED Logo">
+        <span>CODE RED: SURVIVAL (DOCS)</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#changelog" class="nav-link">Changelog</a></li>
+        <li><a href="#tech" class="nav-link">Tech Side</a></li>
+        <li><a href="#about" class="nav-link">About Me</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME SECTION -->
+    <section id="home" class="active">
+      <div class="hero">
+        <h1>🎮 CODE RED: SURVIVAL</h1>
+        <p style="font-size: 20px; color: #ff8888;">Official Documentation & Game Guide</p>
+        <a href="https://code-red-survival.onrender.com/" class="btn" target="_blank">PLAY THE GAME</a>
+      </div>
+
+      <div class="content-box">
+        <h2>Welcome to the Docs</h2>
+        <p>If you are looking for the game not the docs, here is the link: <a href="https://code-red-survival.onrender.com/" style="color: #ff4444; font-weight: bold;" target="_blank">CODE RED: SURVIVAL</a></p>
+        
+        <p>This is the official documentation where you can view how to get better, the tech'y side of the game, the changelog, and more.</p>
+
+        <h3>About the Game</h3>
+        <p><strong>CODE RED: SURVIVAL</strong> is a fast-paced top-down shooter where every second counts. You're trapped in an arena swarming with enemies, and your goal is simple — survive as long as possible.</p>
+        
+        <p>Collect weapons, dodge bullets, and fight through relentless waves to beat your high score. Smooth controls, dynamic combat, and intense gameplay make every match unique. Designed to run right in your browser, it's quick to load and addictive to play.</p>
+        
+        <p>Challenge your reflexes, climb the leaderboard, and see how long you can last before the inevitable defeat.</p>
+      </div>
+
+      <div class="content-box">
+        <h2>🎯 Key Features</h2>
+        <div class="tech-grid">
+          <div class="tech-card">
+            <h3>🧠 Smart AI</h3>
+            <p>Enemies use A* pathfinding to hunt you down intelligently through the maze</p>
+          </div>
+          <div class="tech-card">
+            <h3>🏆 Global Leaderboard</h3>
+            <p>Compete with players worldwide and track your progress</p>
+          </div>
+          <div class="tech-card">
+            <h3>🔫 Multiple Weapons</h3>
+            <p>Pistol, Shotgun, and Burst Rifle - each with unique stats</p>
+          </div>
+          <div class="tech-card">
+            <h3>⚡ 4 Difficulty Modes</h3>
+            <p>From Easy to Nightmare - test your skills</p>
+          </div>
+          <div class="tech-card">
+            <h3>🛒 Upgrade Shop</h3>
+            <p>Purchase upgrades to enhance your survivability</p>
+          </div>
+          <div class="tech-card">
+            <h3>🗺️ Procedural Mazes</h3>
+            <p>Every game features a unique backrooms-style maze</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-box">
+        <h2>🎮 How to Play</h2>
+        <h3>Controls</h3>
+        <ul>
+          <li><code>W/A/S/D</code> or <code>Arrow Keys</code> - Move</li>
+          <li><code>Mouse</code> - Aim</li>
+          <li><code>Left Click</code> or <code>Spacebar</code> - Shoot</li>
+          <li><code>Q</code> - Switch weapons</li>
+          <li><code>F</code> - Open shop</li>
+          <li><code>Shift</code> - Sprint (40% faster)</li>
+          <li><code>P</code> - Pause game</li>
+        </ul>
+
+        <h3>Enemy Types</h3>
+        <ul>
+          <li><strong style="color: #ff3366;">Basic (Red)</strong> - Chases you directly</li>
+          <li><strong style="color: #ff6633;">Ranged (Orange)</strong> - Shoots projectiles from distance</li>
+          <li><strong style="color: #aa0000;">Boss (Dark Red)</strong> - Appears every 10 waves with massive health</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHANGELOG SECTION -->
+    <section id="changelog">
+      <h1>📋 Changelog</h1>
+      
+      <div class="version">
+        <h3>Version 1.0.70 (Latest) - 2025</h3>
+        <h4>Major Features</h4>
+        <ul>
+          <li>🧠 <strong>A* Pathfinding System</strong>: All enemies now use intelligent pathfinding to navigate around walls</li>
+          <li>🎯 <strong>Smart Enemy AI</strong>: Basic and ranged enemies chase player directly using optimal routes</li>
+          <li>⚡ <strong>Performance Optimization</strong>: Dynamic map sizing based on device specs
+            <ul>
+              <li>High-end devices (8+ cores, 8GB+ RAM): 500×500 map with 0.125s path recalculation</li>
+              <li>Standard devices: 100×100 map with 0.85s path recalculation</li>
+            </ul>
+          </li>
+          <li>🗺️ <strong>Adaptive Pathfinding</strong>: Grid-size independent pathfinding works on any map size</li>
+        </ul>
+        <h4>Bug Fixes</h4>
+        <ul>
+          <li>Fixed ranged enemies getting stuck on walls</li>
+          <li>Improved enemy movement smoothness</li>
+          <li>Removed visual path debugging lines for cleaner gameplay</li>
+        </ul>
+      </div>
+
+      <div class="version">
+        <h3>Version 1.0.68 - 2025</h3>
+        <h4>Features</h4>
+        <ul>
+          <li>🏆 <strong>Global Leaderboard</strong>: Compete with players worldwide via Supabase integration</li>
+          <li>🎮 <strong>Multiplayer Mode</strong>: Local 1v1 PvP mode added</li>
+          <li>👥 <strong>Player Counter</strong>: Track total unique players</li>
+          <li>🔐 <strong>Login System</strong>: Name-based authentication for leaderboard tracking</li>
+        </ul>
+        <h4>UI Improvements</h4>
+        <ul>
+          <li>Added difficulty filter buttons to leaderboard</li>
+          <li>Enhanced leaderboard with top 3 player highlighting</li>
+          <li>Added personal rank display</li>
+          <li>Improved loading screen with progress bar</li>
+        </ul>
+      </div>
+
+      <div class="version">
+        <h3>Version 1.0.67 - 2025</h3>
+        <ul>
+          <li>Added developer console (Press M to open)</li>
+          <li>Console commands: spawn, clear, heal, coins, skip</li>
+          <li>Cheat detection system prevents leaderboard submission</li>
+        </ul>
+      </div>
+
+      <div class="version">
+        <h3>Version 1.0.66 - 2025</h3>
+        <ul>
+          <li>📊 <strong>Statistics Tracking</strong>: Best wave and total coins displayed</li>
+          <li>💎 <strong>Gem System</strong>: New rare currency with 15% drop rate</li>
+          <li>🏪 <strong>Gem Selling</strong>: Sell gems for 25 coins each in shop</li>
+        </ul>
+      </div>
+
+      <div class="version">
+        <h3>Version 1.0.65 - 2025</h3>
+        <ul>
+          <li>🎯 <strong>Difficulty System</strong>: Easy, Normal, Hard, Nightmare modes</li>
+          <li>Enemy speed multipliers: 0.7x, 1.0x, 1.3x, 1.6x</li>
+          <li>Enemy HP multipliers: 0.75x, 1.0x, 1.4x, 1.7x</li>
+          <li>Color-coded difficulty badges on leaderboard</li>
+        </ul>
+      </div>
+
+      <div class="version">
+        <h3>Version 1.0.64 - 2025</h3>
+        <ul>
+          <li>🛡️ <strong>Armor System</strong>: Damage reduction up to 75%</li>
+          <li>Added armor bar to HUD</li>
+          <li>New shop upgrade: "Armor 12%" for 130 coins</li>
+        </ul>
+      </div>
+
+      <div class="version">
+        <h3>Version 1.0.60 - 2025</h3>
+        <ul>
+          <li>🔫 <strong>3 Weapon System</strong>: Pistol, Shotgun, Burst Rifle</li>
+          <li><strong>Pistol</strong>: 18 dmg, 0.22s cooldown (default)</li>
+          <li><strong>Shotgun</strong>: 10 dmg × 5 pellets, 0.85s cooldown (150 coins)</li>
+          <li><strong>Burst Rifle</strong>: 12 dmg × 3 bullets, 0.45s cooldown (200 coins)</li>
+        </ul>
+      </div>
+
+      <div class="version">
+        <h3>Version 1.0.57 - 2025</h3>
+        <ul>
+          <li>🛒 <strong>In-Game Shop</strong>: Press F to open during waves</li>
+          <li>Upgrades: Damage, Fire Rate, Max HP, Armor, Speed, Magnet, Lucky Coin</li>
+          <li>Categories: Offense, Defense, Utility</li>
+        </ul>
+      </div>
+
+      <div class="version">
+        <h3>Version 1.0.55 - 2025</h3>
+        <ul>
+          <li>🌊 <strong>Wave System</strong>: Press SPACE to start each wave</li>
+          <li>Wave counter and timer display</li>
+          <li>Enemies spawn gradually (max 15 at once)</li>
+          <li>Boss waves every 10 waves</li>
+        </ul>
+      </div>
+
+      <div class="version">
+        <h3>Version 1.0.53 - 2025</h3>
+        <ul>
+          <li>🏢 <strong>Procedural Backrooms Maze</strong>: 100×100 tile grid</li>
+          <li>Room-based generation with corridors</li>
+          <li>Central spawn safe zone</li>
+        </ul>
+      </div>
+
+      <div class="content-box">
+        <h2>Earlier Versions (1.0.0 - 1.0.52)</h2>
+        <p>Included foundational systems such as:</p>
+        <ul>
+          <li>Canvas rendering and game loop</li>
+          <li>Player movement and collision detection</li>
+          <li>Audio system with sound effects</li>
+          <li>LocalStorage save system</li>
+          <li>Particle effects and animations</li>
+          <li>Modern HUD and UI elements</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TECH SIDE SECTION -->
+    <section id="tech">
+      <h1>💻 Tech Side (For Developers)</h1>
+      
+      <div class="content-box">
+        <h2>Technical Architecture</h2>
+        <p>CODE RED: SURVIVAL is built entirely from scratch using vanilla JavaScript and HTML5 Canvas. No game engines, no frameworks — just pure code and creativity.</p>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h3>🎨 Rendering Engine</h3>
+          <ul>
+            <li>HTML5 Canvas API</li>
+            <li>32×32 tile-based world</li>
+            <li>Viewport culling optimization</li>
+            <li>Smooth camera interpolation</li>
+            <li>Dynamic lighting effects</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3>🧠 AI & Pathfinding</h3>
+          <ul>
+            <li>A* pathfinding algorithm</li>
+            <li>Manhattan distance heuristic</li>
+            <li>Dynamic path recalculation</li>
+            <li>Grid-based navigation</li>
+            <li>Performance-adaptive iteration limits</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3>🗺️ World Generation</h3>
+          <ul>
+            <li>Procedural maze generation</li>
+            <li>Room-corridor algorithm</li>
+            <li>Configurable map sizes (100×100 or 500×500)</li>
+            <li>Collision detection system</li>
+            <li>Spawn point validation</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3>⚔️ Combat System</h3>
+          <ul>
+            <li>Projectile-based shooting</li>
+            <li>Bullet spread mechanics</li>
+            <li>Contact damage calculation</li>
+            <li>Armor mitigation system</li>
+            <li>Entity pooling (max 200 bullets)</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3>🎮 Input Handling</h3>
+          <ul>
+            <li>Keyboard event listeners</li>
+            <li>Mouse tracking & aiming</li>
+            <li>8-directional movement</li>
+            <li>Input buffering</li>
+            <li>Responsive controls</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3>💾 Data Persistence</h3>
+          <ul>
+            <li>LocalStorage for saves</li>
+            <li>Supabase for leaderboard</li>
+            <li>JSON serialization</li>
+            <li>RESTful API integration</li>
+            <li>Real-time score submission</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3>🔊 Audio System</h3>
+          <ul>
+            <li>Web Audio API</li>
+            <li>Oscillator-based SFX</li>
+            <li>Dynamic frequency modulation</li>
+            <li>Volume control & mixing</li>
+            <li>No external audio files</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <h3>⚡ Performance</h3>
+          <ul>
+            <li>RequestAnimationFrame loop</li>
+            <li>Delta time calculations</li>
+            <li>Entity limits (15 enemies, 200 bullets, 100 particles)</li>
+            <li>Hardware detection for map sizing</li>
+            <li>Efficient memory management</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-box">
+        <h2>🛠️ Code Architecture</h2>
+        <h3>Core Classes</h3>
+        <ul>
+          <li><code>Game</code> - Main game loop and initialization</li>
+          <li><code>World</code> - Map generation, pathfinding, entity management</li>
+          <li><code>Player</code> - Player entity with movement, shooting, upgrades</li>
+          <li><code>Enemy</code> - Enemy AI with pathfinding and behaviors</li>
+          <li><code>DevConsole</code> - Developer console with commands</li>
+          <li><code>UI</code> - User interface management</li>
+        </ul>
+
+        <h3>Key Systems</h3>
+        <ul>
+          <li><strong>Input System</strong>: Centralized key/mouse tracking</li>
+          <li><strong>Save System</strong>: LocalStorage wrapper with error handling</li>
+          <li><strong>Supabase Integration</strong>: REST API helper functions</li>
+          <li><strong>Leaderboard</strong>: Async score submission and retrieval</li>
+          <li><strong>Shop System</strong>: Dynamic upgrade purchasing</li>
+        </ul>
+
+        <h3>Performance Optimizations</h3>
+        <ul>
+          <li>Entity culling outside camera view</li>
+          <li>Bullet/particle pooling to prevent lag</li>
+          <li>Path recalculation throttling based on device specs</li>
+          <li>Delta time capping at 100ms</li>
+          <li>Efficient collision detection with early exits</li>
+        </ul>
+      </div>
+
+      <div class="content-box">
+        <h2>📊 Technical Specifications</h2>
+        <ul>
+          <li><strong>Language</strong>: JavaScript (ES6+)</li>
+          <li><strong>Rendering</strong>: HTML5 Canvas 2D Context</li>
+          <li><strong>Architecture</strong>: Object-oriented with class-based entities</li>
+          <li><strong>Database</strong>: Supabase (PostgreSQL)</li>
+          <li><strong>Total Lines of Code</strong>: ~2,500+ lines</li>
+          <li><strong>File Size</strong>: ~85KB (uncompressed)</li>
+          <li><strong>Browser Support</strong>: Chrome, Firefox, Safari, Edge</li>
+          <li><strong>Target FPS</strong>: 60 FPS (uncapped)</li>
+        </ul>
+      </div>
+
+      <div class="content-box">
+        <h2>🔍 Developer Console</h2>
+        <p>Press <code>M</code> during gameplay to open the developer console.</p>
+        <h3>Available Commands</h3>
+        <ul>
+          <li><code>spawn &lt;type&gt; [count]</code> - Spawn enemies (basic, ranged, boss)</li>
+          <li><code>clear</code> - Remove all enemies</li>
+          <li><code>heal</code> - Restore player to max HP</li>
+          <li><code>coins &lt;amount&gt;</code> - Add coins</li>
+          <li><code>skip</code> - Skip to next wave</li>
+          <li><code>help</code> - Show command list</li>
+        </ul>
+        <p><strong>Note</strong>: Using cheats disables leaderboard submission for that run.</p>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about">
+      <h1>👨‍💻 About Me</h1>
+      
+      <div class="content-box">
+        <h2>Hi, I'm Shivank Mishra</h2>
+        <p>My name is Shivank Mishra, and I'm a twelve-year-old who loves creativity, coding, and games. Ever since I was little, I've been fascinated by how video games work — not just playing them, but understanding what goes on behind the scenes. My hobbies include programming, experimenting with new game ideas, and, of course, playing all kinds of video games to learn from them. I've always enjoyed exploring how small ideas can grow into something much bigger, and that's exactly how my project <strong>CODE RED: SURVIVAL</strong> came to life.</p>
+
+        <p>Before this project, I used to play a game called GAG (Grow a Garden), and it taught me a lot about progression, creativity, and how players connect with simple but engaging gameplay. That experience inspired me to create something that other people my age could also relate to — something challenging, exciting, and rewarding. I didn't start out making a shooter at all. In fact, CODE RED: SURVIVAL originally began as a completely different game: a parkour project with a single level that I programmed myself. It was basic, but I was proud of it because it worked. However, once that version was complete, I started thinking — what do most kids around my age really enjoy playing?</p>
+
+        <p>That's when it hit me. Gun games are incredibly popular among young players because they're fast, skill-based, and fun to master. But instead of going for a first-person shooter, which would be much harder to make, I wanted something simpler yet still action-packed. I thought about what's easier to program, while still giving the player freedom and intensity. The answer was obvious: a top-down game. By combining the concept of a gun game with the structure of a top-down perspective, I realized I could make something both unique and achievable — a game that's fun, fast, and built entirely from my own imagination. That's how CODE RED: SURVIVAL was born.</p>
+
+        <p>From there, I worked on building the gameplay loop — movement, shooting, enemies, and survival waves. I wanted every moment to feel intense, like you're fighting to stay alive against impossible odds. Even though the game started small, it quickly grew into something I'm really proud of. It became more than just a programming experiment; it turned into a full project that reflects how much I've learned about coding, design, and persistence.</p>
+
+        <p>Creating CODE RED: SURVIVAL has shown me that age doesn't limit what you can make — effort, curiosity, and imagination matter most. Every line of code taught me something new, and every test run made me want to improve the experience further. I hope that when people play my game, they not only have fun surviving the endless waves but also feel inspired to make something of their own.</p>
+      </div>
+
+      <div class="content-box">
+        <h2>🎯 Development Journey</h2>
+        <ul>
+          <li><strong>Initial Concept</strong>: Parkour game with single level</li>
+          <li><strong>Pivot</strong>: Switched to top-down shooter for accessibility</li>
+          <li><strong>Inspiration</strong>: Popular gun games + GAG progression system</li>
+          <li><strong>Goal</strong>: Create something my peers would enjoy</li>
+          <li><strong>Result</strong>: 70+ versions of continuous improvement</li>
+        </ul>
+      </div>
+
+      <div class="content-box">
+        <h2>📚 What I Learned</h2>
+        <ul>
+          <li>JavaScript and game programming fundamentals</li>
+          <li>A* pathfinding and AI algorithms</li>
+          <li>Database integration with Supabase</li>
+          <li>Game design principles and player psychology</li>
+          <li>Performance optimization techniques</li>
+          <li>Project management and version control</li>
+          <li>The importance of iteration and feedback</li>
+        </ul>
+      </div>
+
+      <div class="content-box">
+        <h2>💡 My Philosophy</h2>
+        <p>I believe that anyone can create something amazing if they're willing to learn and work hard. Age is just a number — what really matters is passion, dedication, and the courage to try new things. CODE RED: SURVIVAL represents hundreds of hours of learning, debugging, and refining. It's proof that with enough determination, you can turn an idea into reality.</p>
+        
+        <p>My advice to other young developers: <strong>Start small, dream big, and never stop learning.</strong> Every project teaches you something valuable, even if it doesn't turn out exactly how you planned. The journey of creation is just as important as the final product.</p>
+      </div>
+
+      <div class="content-box">
+        <h2>🎮 Future Plans</h2>
+        <ul>
+          <li>Continue improving CODE RED: SURVIVAL based on player feedback</li>
+          <li>Experiment with new game mechanics and features</li>
+          <li>Learn more advanced programming concepts</li>
+          <li>Explore multiplayer networking and online features</li>
+          <li>Create more games that inspire others</li>
+        </ul>
+      </div>
+
+      <div class="content-box">
+        <h2>📬 Connect With Me</h2>
+        <p>Thank you for playing CODE RED: SURVIVAL and checking out the documentation! I hope you enjoy the game and feel inspired to create something of your own. Remember: every expert was once a beginner who never gave up.</p>
+        
+        <p style="font-size: 20px; text-align: center; margin-top: 30px; color: #ff4444;">
+          <strong>Made with ❤️ by Shivank Mishra</strong>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p style="font-size: 18px; margin-bottom: 10px;"><strong>CODE RED: SURVIVAL</strong></p>
+    <p>Version 1.0.70 | Created by Shivank Mishra | © 2025</p>
+    <p style="margin-top: 20px;">Built with JavaScript, HTML5 Canvas, and Supabase</p>
+  </footer>
+
+  <script>
+    // Navigation functionality
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section');
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        // Remove active class from all links and sections
+        navLinks.forEach(l => l.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+        
+        // Add active class to clicked link
+        link.classList.add('active');
+        
+        // Show corresponding section
+        const targetId = link.getAttribute('href').substring(1);
+        document.getElementById(targetId).classList.add('active');
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Handle direct URL hash navigation
+    window.addEventListener('load', () => {
+      const hash = window.location.hash;
+      if (hash) {
+        const targetLink = document.querySelector(`.nav-link[href="${hash}"]`);
+        if (targetLink) {
+          targetLink.click();
+        }
+      }
+    });
+
+    // Add smooth scroll behavior to all internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && !this.classList.contains('nav-link')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+
+    // Easter egg: Konami code
+    let konamiCode = [];
+    const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+    
+    document.addEventListener('keydown', (e) => {
+      konamiCode.push(e.key);
+      konamiCode = konamiCode.slice(-10);
+      
+      if (konamiCode.join(',') === konamiSequence.join(',')) {
+        alert('🎮 Konami Code Activated! You found the secret! 🎮');
+        document.body.style.animation = 'rainbow 2s infinite';
+      }
+    });
+
+    // Add rainbow animation for easter egg
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes rainbow {
+        0% { filter: hue-rotate(0deg); }
+        100% { filter: hue-rotate(360deg); }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
